@@ -24,6 +24,30 @@
           "value": "该恒等式把 Rueppel 倒数级数构造所得的每个整数 Hankel 行列式的绝对值，与其矩阵阶数的二进制连续段数联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero transform index gives a one by one matrix and a one-run binary expansion. The next index gives the determinant negative two and a two-run expansion.",
+        "correspondence": {
+          "conclusion": "For each natural transform index, the magnitude of the determinant equals the number of maximal equal-digit runs in the binary representation of the matrix size.",
+          "correspondence": "The source’s signed sequence condition is equivalent to the magnitude equality. Counting successive unequal bits through the highest set bit counts the internal boundaries and one final run.",
+          "definitions": "Section One defines the Rueppel series and the Hankel indexing convention. Example Twelve gives the input series and identifies the run count with the number of ones in the Gray code.",
+          "hypotheses": "The coefficient ring is the integers. The constant coefficient of the Rueppel series is one and every transform index is a natural number, so the associated matrix size is positive.",
+          "reviewer": "site-review-vr2qwxmbsALHncwnAMTc3eH4XswAyQseQL4sPEr9ZhE",
+          "scope": "The target covers the full index range of the independently numbered Conjecture Thirteen, with free signs at individual indices as in the original wording.",
+          "source_statement": "In Conjecture Thirteen on page eight, Barry asks whether the transform of the variable plus the reciprocal of the Rueppel series at the squared variable is a signed version of the binary run count evaluated at the matrix size."
+        },
+        "dependencies": "The target defines its series and run count from Mathlib power series, matrix and natural bit operations. The paper supplies the series, indexing convention and conjecture.",
+        "domains": "The input is an integer formal power series, each determinant is an integer, and the matrix index, size and binary run count are natural numbers.",
+        "evidence": {
+          "audit_sha256": "2aee56cb03437fc8f8dfd20bf4724390022c2f6ac6c10b55c2d5c295f8a98651",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ad3e6dc323413eabdefa4d0136083452c773299ec889b7e708314390897d362e"
+        },
+        "nonvacuity": "The unit constant coefficient ensures the reciprocal exists. Every natural transform index gives a positive matrix size and hence a nonempty binary expansion.",
+        "preparer": "site-publication-15542a59468133f7383242e7badfdb044854345e",
+        "reviewer": "site-review-vr2qwxmbsALHncwnAMTc3eH4XswAyQseQL4sPEr9ZhE",
+        "source_sha256": "d6bbb8b4c3ae456ccf071251a2f96b53fc3bb2f251c04a9857295eece05f23e6",
+        "target_digest": "030d8b94e842548b02c3df8bf595917f88f69a9a0bbcf73ba7e6adfaebf07c24"
+      },
       "source": {
         "authors": [
           "Paul Barry"
@@ -34,7 +58,7 @@
         "revision": "15542a59468133f7383242e7badfdb044854345e",
         "sha256": "d6bbb8b4c3ae456ccf071251a2f96b53fc3bb2f251c04a9857295eece05f23e6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "030d8b94e842548b02c3df8bf595917f88f69a9a0bbcf73ba7e6adfaebf07c24"
     }
   }
