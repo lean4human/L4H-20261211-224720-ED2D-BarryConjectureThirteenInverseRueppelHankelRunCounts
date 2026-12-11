@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The exponent index zero gives degree zero. Exponent index one gives degree one, and degree two is outside the support.",
+      "clause": "rueppel-series",
+      "conclusion": "The coefficient constructor encodes the full Rueppel formal series of Section One, including its constant term.",
+      "definitions": "The coefficient is one at each power of two minus one and zero elsewhere. These support degrees are distinct.",
+      "dependencies": "The definition uses the integer power series type and the coefficient constructor. The classical instance permits the coefficient membership test.",
+      "hypotheses": "The coefficient ring is the integers. Subtraction by one in the natural degree is exact since each power of two is positive.",
+      "nonvacuity": "The degree zero coefficient is realized by exponent index zero, so the fixed source series has the required unit constant coefficient.",
+      "quantifiers": "The coefficient test ranges over all natural degrees and all natural exponents of two, including zero.",
+      "scope_and_credit": "The Rueppel generating function is given on page two of Barry’s preprint and is used in his Conjecture Thirteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The substituted variable has zero constant coefficient, and the substituted reciprocal has constant coefficient one.",
+      "clause": "unit-reciprocal",
+      "conclusion": "Formal substitution preserves products and the identity, so substituting in the reciprocal gives the reciprocal of the substituted series.",
+      "definitions": "The Lean expression forms the reciprocal of the Rueppel series with unit constant coefficient one and substitutes the variable squared.",
+      "dependencies": "The correspondence uses formal power series inversion at a unit and substitution by a series of positive degree.",
+      "hypotheses": "The degree zero support of the Rueppel series gives constant coefficient one, which substitution by the variable squared preserves.",
+      "nonvacuity": "A power series over the integers with constant coefficient one is invertible, so the reciprocal used in every matrix is defined.",
+      "quantifiers": "The reciprocal is fixed once for every Hankel index, with all its coefficients determined by the same formal series.",
+      "scope_and_credit": "Barry’s Example Twelve and Conjecture Thirteen use the reciprocal after square substitution, with the original Rueppel series from Section One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree zero coefficient is one and the degree one coefficient comes from the added variable. The reciprocal part has only even degrees.",
+      "clause": "input-coefficients",
+      "conclusion": "The Lean series supplies exactly the basis sequence for the Hankel transform in Conjecture Thirteen.",
+      "definitions": "The variable is added to the substituted reciprocal, and the later coefficient call reads the coefficient of the resulting series at the requested degree.",
+      "dependencies": "The correspondence uses power series addition, variable and coefficient extraction over the integers, with the reciprocal fixed by the preceding definition.",
+      "hypotheses": "The prescribed series has integer coefficients since the reciprocal exists over the integers and the substitution uses a monomial.",
+      "nonvacuity": "The first two coefficients are one, as in Example Twelve, and the construction specifies a coefficient at every natural degree.",
+      "quantifiers": "The coefficients are indexed by natural degrees. Every degree used by the target is a sum of two natural matrix indices.",
+      "scope_and_credit": "The input generating function is specified by Barry in Example Twelve and repeated in the sentence of Conjecture Thirteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the matrix has one row and one column and its determinant is the constant coefficient one.",
+      "clause": "hankel-transform",
+      "conclusion": "The local integer determinant is the Hankel transform entry with the zero-based convention on page two.",
+      "definitions": "A finite square matrix has the coefficient whose degree is the sum of the row and column indices at each entry. Its determinant is an integer.",
+      "dependencies": "The construction uses the finite index type, the coefficient function, the matrix constructor and the determinant over the integers.",
+      "hypotheses": "The two index types have the same finite size, and each coefficient is defined at its natural degree in the fixed integer series.",
+      "nonvacuity": "Every natural index yields a finite nonempty matrix, so the statement includes a genuine determinant at every index.",
+      "quantifiers": "The natural index ranges over the entire transform starting at zero. Both row and column range from zero through that index inclusive.",
+      "scope_and_credit": "Barry states the zero-based Hankel convention in Section One and uses it for the transform in Example Twelve and Conjecture Thirteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Size one gives one comparison of a set bit with a zero bit. At a larger power of two the internal change adds a second run.",
+      "clause": "binary-runs",
+      "conclusion": "The number of internal boundaries plus the extra comparison equals the number of maximal constant blocks in the binary expansion.",
+      "definitions": "A bit inequality below the highest set bit marks an internal run boundary. Comparing the highest set bit with the zero immediately above it contributes one further count.",
+      "dependencies": "The counter uses the natural logarithm in base two, bit testing, finite filtering and cardinality. It describes the run count directly.",
+      "hypotheses": "The size is a natural successor. Positivity ensures that the base-two logarithm is the index of a highest set bit.",
+      "nonvacuity": "The counter is defined for every size appearing in the target and always counts the highest set bit against the next zero bit.",
+      "quantifiers": "The run count is applied to the positive matrix size for each natural transform index. Bit comparisons start at the least significant bit and include the highest set bit.",
+      "scope_and_credit": "Barry identifies the positive-index run count with the number of ones in Gray code in Example Twelve on page seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero both sides have value one. At index one the determinant is negative two and both magnitudes are two.",
+      "clause": "signed-version",
+      "conclusion": "A signed copy of the nonnegative run count has that magnitude. Conversely an integer of that magnitude equals the run count or its negative.",
+      "definitions": "The natural absolute value on the left is the magnitude of the integer determinant. The right side is the natural count of binary runs at the matrix size.",
+      "dependencies": "The conclusion combines the integer determinant and the finite bit count through natural absolute value and equality of natural numbers.",
+      "hypotheses": "The claim uses the specified integer input series and the positive size of its Hankel matrix at each index.",
+      "nonvacuity": "The definition yields both sides at every natural index. The first two determinants illustrate the meaning of the sign freedom in the conjecture.",
+      "quantifiers": "The equality is required at every natural Hankel index. In Barry’s signed version the sign can vary with the index.",
+      "scope_and_credit": "The universally quantified magnitude equality records Barry’s Conjecture Thirteen on page eight. Example Twelve supplies a computed prefix and the definition of the sequence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ad3e6dc323413eabdefa4d0136083452c773299ec889b7e708314390897d362e",
+  "repository": "lean4human/L4H-20261211-224720-ED2D-BarryConjectureThirteenInverseRueppelHankelRunCounts",
+  "reviewer_operation": "site-review-vr2qwxmbsALHncwnAMTc3eH4XswAyQseQL4sPEr9ZhE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Barry’s independently numbered Conjecture Thirteen is a single statement about all entries of the Hankel transform. Page two supplies both the Rueppel generating function and the indexing convention. Example Twelve on page seven supplies the reciprocal-series example, a finite signed prefix and the binary run-count definition. The fixed manuscript and Lean statement account for the integer series, its unit reciprocal, the diagonal index sums, the positive matrix size, the entire natural index range and the magnitude equality. The bit count includes the highest set bit compared with the zero above it. The source’s signed version is equivalent to this equality because the run-count values are nonnegative and the sign may vary by index.",
+  "source_digest": "d6bbb8b4c3ae456ccf071251a2f96b53fc3bb2f251c04a9857295eece05f23e6",
+  "target_id": "proposition"
+}

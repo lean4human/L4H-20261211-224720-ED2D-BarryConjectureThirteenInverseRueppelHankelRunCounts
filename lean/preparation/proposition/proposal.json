@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Work over the integer formal power series ring $\\mathbb{Z}[[x]]$. The Rueppel series is $r(x)=\\sum_{j\\ge 0}x^{2^j-1}$.",
+      "id": "rueppel-series",
+      "lean_fragment": "let r : PowerSeries ℤ :=\n      PowerSeries.mk fun k => if ∃ j : ℕ, k = 2 ^ j - 1 then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its constant term is one, so $r(x^2)$ has a unique formal reciprocal.",
+      "id": "unit-reciprocal",
+      "lean_fragment": "PowerSeries.subst (PowerSeries.X ^ 2) (PowerSeries.invOfUnit r 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a_k=[x^k]g(x)$ be the coefficient of degree $k$ in $g(x)=x+\\frac{1}{r(x^2)}$.",
+      "id": "input-coefficients",
+      "lean_fragment": "let g : PowerSeries ℤ :=\n      PowerSeries.X + PowerSeries.subst (PowerSeries.X ^ 2) (PowerSeries.invOfUnit r 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $n\\ge 0$, set $h_n=\\det\\!\\left(a_{i+j}\\right)_{0\\le i,j\\le n}$, using an integer Hankel matrix of size $n+1$.",
+      "id": "hankel-transform",
+      "lean_fragment": "∀ n : ℕ,\n      let h := (Matrix.of (fun i j : Fin (n + 1) => PowerSeries.coeff (i.val + j.val) g)).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $m\\ge 1$, $\\mathrm{A005811}(m)$ counts the maximal blocks of equal digits in the ordinary binary expansion of $m$, with no leading zeros.",
+      "id": "binary-runs",
+      "lean_fragment": "let m := n + 1\n      h.natAbs = ((Finset.range (Nat.log2 m + 1)).filter\n        (fun i => Nat.testBit m i ≠ Nat.testBit m (i + 1))).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every $n\\ge 0$,\n$$\n|h_n|=\\mathrm{A005811}(n+1).\n$$",
+      "id": "signed-version",
+      "lean_fragment": "h.natAbs = ((Finset.range (Nat.log2 m + 1)).filter\n        (fun i => Nat.testBit m i ≠ Nat.testBit m (i + 1))).card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-15542a59468133f7383242e7badfdb044854345e",
+  "reading": {
+    "en": {
+      "contribution": "The target states a single equality for each matrix size. It connects the magnitude of an integer Hankel determinant with the number of maximal blocks of equal binary digits in that size.",
+      "credit": "Paul Barry posed Conjecture Thirteen in the July revision of his preprint from twenty twenty-one. His Example Twelve gives the initial determinants and identifies the binary run-count sequence.",
+      "motivation": "Barry observed that the magnitudes of the first Hankel determinants of this reciprocal Rueppel construction follow the run counts of consecutive positive integers in binary.",
+      "statement": "Let $a_k=[x^k]g(x)$ be the coefficient of degree $k$ in $g(x)=x+\\frac{1}{r(x^2)}$. For each $n\\ge 0$, set $h_n=\\det\\!\\left(a_{i+j}\\right)_{0\\le i,j\\le n}$, using an integer Hankel matrix of size $n+1$. Prove that for every $n\\ge 0$,\n$$\n|h_n|=\\mathrm{A005811}(n+1).\n$$",
+      "title": "Barry’s Conjecture Thirteen on Hankel Determinants and Binary Runs"
+    },
+    "zh": {
+      "contribution": "目标对每个正整数矩阵阶数断言一个等式，把整数 Hankel 行列式的绝对值与该阶数的二进制展开中相同数字组成的极大连续段数联系起来。",
+      "credit": "保罗·巴里在二〇二一年七月修订版预印本中提出猜想十三，并在例十二中列出起始行列式及相应的二进制连续段数列。",
+      "motivation": "巴里计算了这一 Rueppel 倒数级数构造所得的起始 Hankel 行列式，发现其绝对值依次对应连续正整数的二进制连续段数。",
+      "statement": "令 $a_k=[x^k]g(x)$ 为 $g(x)=x+\\frac{1}{r(x^2)}$ 的 $k$ 次项系数。对每个 $n\\ge 0$，令 $h_n=\\det\\!\\left(a_{i+j}\\right)_{0\\le i,j\\le n}$，即阶数为 $n+1$ 的整数 Hankel 矩阵的行列式。证明对所有 $n\\ge 0$，\n$$\n|h_n|=\\mathrm{A005811}(n+1).\n$$",
+      "title": "巴里关于 Hankel 行列式与二进制连续段的猜想十三"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-224720-ED2D-BarryConjectureThirteenInverseRueppelHankelRunCounts",
+  "review_scope": {
+    "boundary_cases": "The zero transform index gives a one by one matrix and a one-run binary expansion. The next index gives the determinant negative two and a two-run expansion.",
+    "correspondence": {
+      "conclusion": "For each natural transform index, the magnitude of the determinant equals the number of maximal equal-digit runs in the binary representation of the matrix size.",
+      "correspondence": "The source’s signed sequence condition is equivalent to the magnitude equality. Counting successive unequal bits through the highest set bit counts the internal boundaries and one final run.",
+      "definitions": "Section One defines the Rueppel series and the Hankel indexing convention. Example Twelve gives the input series and identifies the run count with the number of ones in the Gray code.",
+      "hypotheses": "The coefficient ring is the integers. The constant coefficient of the Rueppel series is one and every transform index is a natural number, so the associated matrix size is positive.",
+      "reviewer": "site-review-vr2qwxmbsALHncwnAMTc3eH4XswAyQseQL4sPEr9ZhE",
+      "scope": "The target covers the full index range of the independently numbered Conjecture Thirteen, with free signs at individual indices as in the original wording.",
+      "source_statement": "In Conjecture Thirteen on page eight, Barry asks whether the transform of the variable plus the reciprocal of the Rueppel series at the squared variable is a signed version of the binary run count evaluated at the matrix size."
+    },
+    "dependencies": "The target defines its series and run count from Mathlib power series, matrix and natural bit operations. The paper supplies the series, indexing convention and conjecture.",
+    "domains": "The input is an integer formal power series, each determinant is an integer, and the matrix index, size and binary run count are natural numbers.",
+    "nonvacuity": "The unit constant coefficient ensures the reciprocal exists. Every natural transform index gives a positive matrix size and hence a nonempty binary expansion.",
+    "preparer": "site-publication-15542a59468133f7383242e7badfdb044854345e",
+    "reviewer": "site-review-vr2qwxmbsALHncwnAMTc3eH4XswAyQseQL4sPEr9ZhE",
+    "source_sha256": "d6bbb8b4c3ae456ccf071251a2f96b53fc3bb2f251c04a9857295eece05f23e6",
+    "target_digest": "030d8b94e842548b02c3df8bf595917f88f69a9a0bbcf73ba7e6adfaebf07c24"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Barry"
+    ],
+    "locator": "Conjectures and results on some generalized Rueppel sequences, Section Three, Conjecture Thirteen, page eight. Example Twelve on page seven defines the binary run count. Section One, page two, gives the Rueppel series and the Hankel indexing convention.",
+    "path": "README.md",
+    "prior_credit": "Paul Barry proposed the conjecture in his 2021 preprint. Example Twelve gives the initial computed determinants and identifies the binary run count.",
+    "revision": "15542a59468133f7383242e7badfdb044854345e",
+    "sha256": "d6bbb8b4c3ae456ccf071251a2f96b53fc3bb2f251c04a9857295eece05f23e6"
+  },
+  "source_digest": "d6bbb8b4c3ae456ccf071251a2f96b53fc3bb2f251c04a9857295eece05f23e6",
+  "sources": {
+    "README.md": {
+      "sha256": "d6bbb8b4c3ae456ccf071251a2f96b53fc3bb2f251c04a9857295eece05f23e6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    let r : PowerSeries ℤ :=\n      PowerSeries.mk fun k => if ∃ j : ℕ, k = 2 ^ j - 1 then 1 else 0\n    let g : PowerSeries ℤ :=\n      PowerSeries.X + PowerSeries.subst (PowerSeries.X ^ 2) (PowerSeries.invOfUnit r 1)\n    ∀ n : ℕ,\n      let h := (Matrix.of (fun i j : Fin (n + 1) => PowerSeries.coeff (i.val + j.val) g)).det\n      let m := n + 1\n      h.natAbs = ((Finset.range (Nat.log2 m + 1)).filter\n        (fun i => Nat.testBit m i ≠ Nat.testBit m (i + 1))).card\n",
+    "state": "preparing",
+    "target_digest": "030d8b94e842548b02c3df8bf595917f88f69a9a0bbcf73ba7e6adfaebf07c24"
+  },
+  "target_id": "proposition"
+}
