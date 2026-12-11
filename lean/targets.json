@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-224720-ED2D-BarryConjectureThirteenInverseRueppelHankelRunCounts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a_k=[x^k]g(x)$ be the coefficient of degree $k$ in $g(x)=x+\\frac{1}{r(x^2)}$. For each $n\\ge 0$, set $h_n=\\det\\!\\left(a_{i+j}\\right)_{0\\le i,j\\le n}$, using an integer Hankel matrix of size $n+1$. Prove that for every $n\\ge 0$,\n$$\n|h_n|=\\mathrm{A005811}(n+1).\n$$",
+          "title": "Barry’s Conjecture Thirteen on Hankel Determinants and Binary Runs",
+          "value": "The identity relates the magnitude of each integer Hankel determinant of the inverse Rueppel construction to the number of runs in the binary expansion of its matrix size."
+        },
+        "zh": {
+          "statement": "令 $a_k=[x^k]g(x)$ 为 $g(x)=x+\\frac{1}{r(x^2)}$ 的 $k$ 次项系数。对每个 $n\\ge 0$，令 $h_n=\\det\\!\\left(a_{i+j}\\right)_{0\\le i,j\\le n}$，即阶数为 $n+1$ 的整数 Hankel 矩阵的行列式。证明对所有 $n\\ge 0$，\n$$\n|h_n|=\\mathrm{A005811}(n+1).\n$$",
+          "title": "巴里关于 Hankel 行列式与二进制连续段的猜想十三",
+          "value": "该恒等式把 Rueppel 倒数级数构造所得的每个整数 Hankel 行列式的绝对值，与其矩阵阶数的二进制连续段数联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Barry"
+        ],
+        "locator": "Conjectures and results on some generalized Rueppel sequences, Section Three, Conjecture Thirteen, page eight. Example Twelve on page seven defines the binary run count. Section One, page two, gives the Rueppel series and the Hankel indexing convention.",
+        "path": "README.md",
+        "prior_credit": "Paul Barry proposed the conjecture in his 2021 preprint. Example Twelve gives the initial computed determinants and identifies the binary run count.",
+        "revision": "15542a59468133f7383242e7badfdb044854345e",
+        "sha256": "d6bbb8b4c3ae456ccf071251a2f96b53fc3bb2f251c04a9857295eece05f23e6"
+      },
+      "state": "preparing",
+      "target_digest": "030d8b94e842548b02c3df8bf595917f88f69a9a0bbcf73ba7e6adfaebf07c24"
+    }
+  }
 }
